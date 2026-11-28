@@ -36,7 +36,7 @@ O **Shikamaru** resolve isso aplicando **6 pilares** e **12 mecanismos** ancorad
 flowchart LR
     A["1. Map-First + AST-First<br/>(Índice e Assinaturas)"] --> B["2. Batch Paralelo<br/>(1 Turno, Zero Espera)"]
     B --> C["3. Line-Slicing<br/>(Só as Linhas Exatas)"]
-    C --> D["4. Edição Cirúrgica<br/>(edit_file Mínimo)"]
+    C --> D["4. Edição Cirúrgica<br/>(Diff/Patch Mínimo)"]
     D --> E["5. Zero-Slop + [STATE]<br/>(≤ 15 Linhas)"]
     E -. "Janela > 60%?" .-> F["Observation Masking<br/>& Reinício Limpo"]
 ```
@@ -48,7 +48,7 @@ flowchart LR
 Escolha uma das formas abaixo:
 
 ### Opção 1: Plug-and-Play (Qualquer Projeto)
-Copie o **Prompt Mestre** da Seção 1 do arquivo [`SKILL.md`](SKILL.md) e cole na raiz do seu repositório em:
+Copie o conteúdo do arquivo [`SKILL.md`](SKILL.md) (~450 tokens) e cole na raiz do seu repositório em:
 - `AGENTS.md` (Universal / Codex / Antigravity)
 - `.cursorrules` (Cursor)
 - `CLAUDE.md` (Claude Code)
@@ -65,17 +65,17 @@ Copie também os templates prontos da pasta [`templates/`](templates/) para a ra
 
 | # | Mecanismo | Regra Direta | Ganho / Efeito |
 | :-: | :--- | :--- | :--- |
-| **1** | **Line-Slicing** | Proibido ler arquivo inteiro; use `StartLine` / `EndLine`. | **-75% a -92%** input por leitura |
-| **2** | **Edição Cirúrgica** | Proibido reescrever tudo (`write_file`); use `edit_file`. | **-90% a -97%** output por edição |
+| **1** | **Line-Slicing** | Proibido ler arquivo inteiro; leia apenas as linhas necessárias. | **-75% a -92%** input por leitura |
+| **2** | **Edição Cirúrgica** | Proibido reescrever tudo; aplique diff/patch com ancoragem mínima. | **-90% a -97%** output por edição |
 | **3** | **Zero-Slop** | Zero saudações e conclusões; comece no 1º caractere útil. | **-20% a -35%** output de resposta |
 | **4** | **Checkpoint `[STATE]`** | Estado em texto plano (≤ 15 linhas), nunca JSON prolixo. | **-65%** por retomada |
 | **5** | **Contenção de Logs** | Filtros específicos (`--filter`, `head -n 20`, `log -n 5`). | **Previne exaustão** de janela |
 | **6** | **Anti-Releitura** | Nunca releia arquivo já presente na sessão ativa. | **Zero queima** redundante |
 | **7** | **Fora de Escopo** | Anote melhorias vizinhas em 1 linha sem editar o arquivo. | **Diff e prompt limpos** |
-| **8** | **KV-Cache First** | Prefixo estático imutável; histórico *append-only* no fim. | **50%–90%** desconto + menos TTFT |
+| **8** | **KV-Cache First** *(Harness)* | Prefixo estático imutável; histórico *append-only* no fim. | **50%–90%** desconto + menos TTFT |
 | **9** | **Batching Paralelo** | Agrupe leituras/buscas independentes no mesmo turno. | **Quebra o custo $\mathcal{O}(N^2)$** |
-| **10** | **Observation Masking** | Mascare outputs antigos; reinicie aos 60–70% da janela. | **~50%** menos custo (JetBrains) |
-| **11** | **Isolamento por Subagente** | Varreduras pesadas em janela isolada; não troque modelo no meio. | **Evita *Cold-Cache*** |
+| **10** | **Observation Masking** *(Harness)* | Mascare outputs antigos; agente emite `[STATE]` aos 60–70%. | **~50%** menos custo (JetBrains) |
+| **11** | **Isolamento por Subagente** | Varreduras pesadas em janela isolada (se disponível na tool). | **Evita *Cold-Cache*** |
 | **12** | **Progressive Disclosure** | `AGENTS.md` enxuto como índice; scripts filtram dados fora do chat. | **Até -85%** em defs de tools |
 
 ---

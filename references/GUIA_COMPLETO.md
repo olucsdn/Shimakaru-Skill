@@ -10,7 +10,7 @@ Para não desperdiçar tokens com instruções que o modelo não consegue contro
 
 | Camada | Responsável | O que faz |
 | :--- | :--- | :--- |
-| **Prompt (`SKILL.md`)** | **LLM / Agente** | Batching paralelo, Map-First + AST-First, Line-Slicing, `edit_file`, Zero-Slop, Chain of Draft, contenção de logs, anti-releitura, Fail-Fast e emissão de `[STATE]` aos 60–70% da janela. |
+| **Prompt (`SKILL.md`)** | **LLM / Agente** | Batching paralelo, Map-First + AST-First, Line-Slicing, edição via diff/patch, Zero-Slop, Chain of Draft, contenção de logs, anti-releitura, Fail-Fast e emissão de `[STATE]` aos 60–70% da janela. |
 | **Harness / Infra** | **Ferramenta / Dev** | **KV-Cache First** (manter prefixo estático sem timestamps/IDs voláteis e histórico *append-only*), **Observation Masking / Tool-Result Clearing** (ocultar outputs antigos já consumidos), **Tool Search** (`defer_loading`) e **Roteamento Estático de Modelos** (evitar *cold-cache*). |
 
 ---
@@ -18,7 +18,7 @@ Para não desperdiçar tokens com instruções que o modelo não consegue contro
 ## 2. Os 6 Pilares de Engenharia de Contexto
 
 1. **Autonomia Operacional Direta (Zero-Pause):** Execução contínua de comandos locais e mutações reversíveis; pausa apenas em ambiguidade crítica de negócio, ação destrutiva irreversível ou conflito com regras mestras.
-2. **Map-First + AST-First:** `MAPA_DO_PROJETO.md` / Repomap → assinaturas via AST/LSP → `read_file` fatiado.
+2. **Map-First + AST-First:** `MAPA_DO_PROJETO.md` / Repomap → assinaturas via AST/LSP → leitura fatiada (linhas específicas).
 3. **SDD & RISEN:** Especificação antes do código (*Role, Instructions, Steps, Expectation, Narrowing*).
 4. **Fail-Fast & Rastreio Mínimo:** Preservar 1 linha da causa raiz evita repetição do erro; 2 falhas seguidas disparam parada imediata.
 5. **Hidden CoT & Chain of Draft (CoD):** Raciocínio oculto quando nativo; notas de ≤ 5 palavras/passo como fallback.
@@ -42,8 +42,8 @@ Para não desperdiçar tokens com instruções que o modelo não consegue contro
 
 - [ ] **MAP-FIRST + AST-FIRST:** Mapa e/ou assinaturas consultados antes de ler código?
 - [ ] **BATCHING PARALELO:** Leituras/buscas independentes agrupadas no mesmo turno?
-- [ ] **LEITURA FATIADA:** Uso estrito de `StartLine`/`EndLine`?
-- [ ] **MODIFICAÇÃO CIRÚRGICA:** Uso estrito de `edit_file` sem `write_file` integral?
+- [ ] **LEITURA FATIADA:** Uso estrito de faixas de linhas específicas (`StartLine`/`EndLine` ou equivalente)?
+- [ ] **MODIFICAÇÃO CIRÚRGICA:** Uso estrito de diff/patch (`edit_file` ou equivalente), sem reescrita integral?
 - [ ] **ZERO-SLOP:** Resposta iniciada no 1º caractere técnico útil?
 - [ ] **RETORNO AO MAPA:** `MAPA_DO_PROJETO.md` atualizado se novos módulos foram criados?
 - [ ] **CHECKPOINT `[STATE]`:** Emitido em ≤ 15 linhas ao pausar ou atingir 60–70% da janela?
