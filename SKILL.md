@@ -1,6 +1,6 @@
 ---
 name: shikamaru
-description: Protocolo cirúrgico de governança e economia extrema de tokens (v5.1). Mínimo esforço, máximo resultado: Map-First + AST-First, batching paralelo, line-slicing, edit_file, zero-slop, Chain of Draft, contenção de logs e checkpoints [STATE].
+description: "Protocolo cirúrgico de governança e economia extrema de tokens (v5.1). Mínimo esforço, máximo resultado: Map-First + AST-First, batching paralelo, line-slicing, edit_file, zero-slop, Chain of Draft, contenção de logs e checkpoints [STATE]."
 author: olucsdn
 version: 5.1-UNIVERSAL
 ---
