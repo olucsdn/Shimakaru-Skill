@@ -7,7 +7,7 @@
 
 [![Version](https://img.shields.io/badge/version-5.0--UNIVERSAL-111827?style=for-the-badge)](SKILL.md)
 [![Token Savings](https://img.shields.io/badge/tokens--50%25_a_--90%25-10b981?style=for-the-badge)](#os-12-mecanismos)
-[![License](https://img.shields.io/badge/license-MIT-6366f1?style=for-the-badge)](#licença)
+[![License](https://img.shields.io/badge/license-MIT-6366f1?style=for-the-badge)](LICENSE)
 [![Compatibility](https://img.shields.io/badge/LLM-Agnóstico-f59e0b?style=for-the-badge)](#instalação-em-30-segundos)
 
 </div>
@@ -98,6 +98,7 @@ Copie também os templates prontos da pasta [`templates/`](templates/) para a ra
 shikamaru/
 ├── README.md                      # Visão geral e guia rápido
 ├── SKILL.md                       # Especificação completa v5.0 + Prompt Coringa
+├── LICENSE                        # Licença MIT
 └── templates/
     ├── MAPA_DO_PROJETO.md         # Modelo de mapa arquitetural (Map-First)
     └── HANDOFF.md                 # Modelo de semáforo multi-agente
@@ -107,4 +108,4 @@ shikamaru/
 
 ## Licença
 
-MIT — Use, adapte e distribua livremente.
+[MIT](LICENSE) — Use, adapte e distribua livremente.
