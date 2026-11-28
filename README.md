@@ -5,8 +5,8 @@
 ### *Mínimo esforço, máximo resultado.*
 **Gastar tokens, turnos e contexto à toa é trabalhoso demais.**
 
-[![Version](https://img.shields.io/badge/version-5.0--UNIVERSAL-111827?style=for-the-badge)](SKILL.md)
-[![Token Savings](https://img.shields.io/badge/tokens--50%25_a_--90%25-10b981?style=for-the-badge)](#os-12-mecanismos)
+[![Version](https://img.shields.io/badge/version-5.1--UNIVERSAL-111827?style=for-the-badge)](SKILL.md)
+[![Prompt Size](https://img.shields.io/badge/SKILL.md-~450_tokens-10b981?style=for-the-badge)](SKILL.md)
 [![License](https://img.shields.io/badge/license-MIT-6366f1?style=for-the-badge)](LICENSE)
 [![Compatibility](https://img.shields.io/badge/LLM-Agnóstico-f59e0b?style=for-the-badge)](#instalação-em-30-segundos)
 
@@ -97,8 +97,10 @@ Copie também os templates prontos da pasta [`templates/`](templates/) para a ra
 ```text
 shikamaru/
 ├── README.md                      # Visão geral e guia rápido
-├── SKILL.md                       # Especificação completa v5.0 + Prompt Coringa
+├── SKILL.md                       # Protocolo cirúrgico ativo (~450 tokens)
 ├── LICENSE                        # Licença MIT
+├── references/
+│   └── GUIA_COMPLETO.md           # Pilares, benchmarks e notas de harness (sob demanda)
 └── templates/
     ├── MAPA_DO_PROJETO.md         # Modelo de mapa arquitetural (Map-First)
     └── HANDOFF.md                 # Modelo de semáforo multi-agente
