@@ -1,6 +1,6 @@
 ---
 name: shikamaru
-description: Framework coringa de governança de agentes IA e protocolo de economia extrema de tokens (-65% a -92%). Elimina alucinações via Map-First, impõe autonomia operacional sem paradas (zero-pause execution), leitura fatiada (line-slicing), edições cirúrgicas (edit_file), saída zero-slop, semáforo concorrente multi-agente (HANDOFF.md) e checkpoints planos [STATE].
+description: Framework coringa de governança de agentes IA e protocolo de economia de contexto. Reduz alucinações via Map-First, impõe autonomia operacional sem paradas (zero-pause execution), leitura fatiada (line-slicing), edições cirúrgicas (edit_file), saída zero-slop, semáforo concorrente multi-agente (HANDOFF.md) e checkpoints planos [STATE].
 author: Manual Coringa de Engenharia de Prompt (Framework Universal)
 version: 4.0-UNIVERSAL
 ---
@@ -12,14 +12,14 @@ version: 4.0-UNIVERSAL
 # Governança de Agentes IA & Protocolo de Economia Extrema de Tokens
 
 > **MANUAL CORINGA & FRAMEWORK UNIVERSAL — PADRÃO ABERTO: PLUG-AND-PLAY EM QUALQUER PROJETO**  
-> Framework coringa para maximização de desempenho em respostas de LLMs, autonomia operacional sem paradas, eliminação de alucinações via Map-First e redução de **65% a 92%** no consumo de tokens em qualquer projeto de software.
+> Framework coringa para maximização de desempenho em respostas de LLMs, autonomia operacional sem paradas, redução de alucinações via Map-First e economia de contexto em qualquer projeto de software.
 
 | Metadado | Especificação |
 | :--- | :--- |
 | **Compatibilidade** | Qualquer LLM / Agente (Claude Code, Cursor, Antigravity, Copilot, Codex, Gemini, ChatGPT) |
 | **Aplicações** | `AGENTS.md`, `.cursorrules`, `CLAUDE.md`, `.github/copilot-instructions.md`, System Prompt |
-| **Economia de Tokens** | **~65% a 92%** medido em tarefas reais |
-| **Alucinação Arquitetural** | **Taxa Zero** via ancoragem Map-First |
+| **Foco** | Economia de contexto e redução de desperdício (varia conforme projeto e tamanho da sessão) |
+| **Alucinação Arquitetural** | Reduzida via ancoragem Map-First |
 | **Versão / Licença** | 4.0-UNIVERSAL • Open Source / Uso Livre |
 
 ---
@@ -42,7 +42,7 @@ O bloco abaixo é o **Prompt Coringa de Governança Universal**. Ele foi desenha
 ## 3. PROTOCOLO DE ECONOMIA EXTREMA DE TOKENS
 - LEITURA FATIADA (LINE-SLICING): Proibido ler arquivos inteiros. Use read_file com StartLine e EndLine fatiados sob demanda.
 - EDIÇÃO CIRÚRGICA (edit_file): Proibido reescrever arquivos inteiros (write_file). Substitua cirurgicamente com 1 a 3 linhas de ancoragem.
-- ZERO SLOP: Elimine 100% de saudações ("Certamente!", "Aqui está"), introduções e conclusões. Comece no 1º caractere técnico útil.
+- ZERO SLOP: Elimine saudações ("Certamente!", "Aqui está"), introduções e conclusões. Comece no 1º caractere técnico útil.
 - FORMATO COMPACTO [STATE]: Checkpoints em texto plano condensado (≤ 15 linhas), dispensando JSONs prolixos.
 - CONTENÇÃO DE LOGS: Testes e buscas com filtros específicos. Nunca despeje logs massivos no contexto.
 - PROIBIÇÃO DE RELEITURA: Nunca releia arquivos já inspecionados na sessão ativa.
@@ -53,7 +53,7 @@ O bloco abaixo é o **Prompt Coringa de Governança Universal**. Ele foi desenha
 - Fail-Fast: Se uma tentativa falhar 2 vezes, PARE. Não entre em loop exploratório. Reporte o bloqueio com precisão.
 ```
 
-> **Benefício Imediato:** Ao colar este prompt na raiz, qualquer assistente ou LLM passa a fatiar leituras, usar edições cirúrgicas e eliminar toda conversa fiada social, reduzindo o consumo de tokens em mais de **70% já no primeiro turno de interação**.
+> **Benefício Imediato:** Ao colar este prompt na raiz, o assistente passa a fatiar leituras, usar edições cirúrgicas e eliminar conversa fiada, evitando leituras e reescritas desnecessárias desde o primeiro turno.
 
 ---
 
@@ -66,7 +66,7 @@ A causa primária de lentidão e perda de coerência em fluxos com IA é a hesit
 3. Conflito explícito com regras mestras do sistema.
 
 ### 2.2 Protocolo Map-First (Navegação Espacial Estruturada)
-Toda LLM degrada seu raciocínio quando é forçada a "adivinhar" a estrutura de diretórios ou rodar comandos globais recursivos (`find .`, `Get-ChildItem -Recurse`). O princípio Map-First estabelece que o projeto deve manter um arquivo central (ex.: `MAPA_DO_PROJETO.md`) indexando caminhos relativos e responsabilidades. A IA é obrigada a consultar o mapa como primeiro ato; ao término, é obrigada a retornar e registrar novos módulos. Isso **elimina 100% das alucinações de caminhos de arquivos** e reduz o overhead de navegação a zero.
+Toda LLM degrada seu raciocínio quando é forçada a "adivinhar" a estrutura de diretórios ou rodar comandos globais recursivos (`find .`, `Get-ChildItem -Recurse`). O princípio Map-First estabelece que o projeto deve manter um arquivo central (ex.: `MAPA_DO_PROJETO.md`) indexando caminhos relativos e responsabilidades. A IA é obrigada a consultar o mapa como primeiro ato; ao término, é obrigada a retornar e registrar novos módulos. Isso reduz alucinações de caminhos de arquivos e evita exploração cega no disco.
 
 ### 2.3 Especificação Prévia SDD (Spec-Driven Development) & Framework RISEN
 Código gerado sem contrato claro tende a introduzir débitos técnicos, refatorações não solicitadas e complexidade acidental. A metodologia SDD preconiza que os requisitos, modelos de dados e matrizes de teste sejam especificados antes de qualquer edição. O acrônimo **RISEN** estrutura o contexto do agente:
@@ -92,12 +92,12 @@ Em ambientes com múltiplos agentes, programadores em pares ou terminais operand
 
 A queima desnecessária de tokens eleva a latência das respostas, encarece chamadas de API e satura prematuramente a janela de contexto de qualquer LLM. Os 7 mecanismos universais abaixo garantem eficiência extrema em qualquer stack:
 
-| Mecanismo Universal | Vício Operacional Comum | Diretriz Obrigatória do Framework | Economia Medida |
+| Mecanismo Universal | Vício Operacional Comum | Diretriz Obrigatória do Framework | Efeito Prático |
 | :--- | :--- | :--- | :--- |
-| **1. Leitura Fatiada (Line-Slicing)** | Ler arquivos inteiros de 500+ linhas (`read_file`) para ver uma única função. | Uso estrito de `StartLine` e `EndLine` para inspecionar unicamente as linhas necessárias. | **-75% a -92%** de tokens de input. |
-| **2. Edição Cirúrgica (`edit_file`)** | Reescrever o arquivo inteiro com `write_file` para alterar poucas linhas de código. | Substituição atômica via `edit_file` com 1 a 3 linhas de ancoragem contextual. | **-90% a -97%** de tokens de output. |
-| **3. Saída Zero-Slop (Zero Verbosidade)** | Saudações cordiais, introduções vazias ("Certamente!"), desculpas e adulações. | Início direto no 1º caractere técnico útil. Clareza objetiva com links de arquivos. | **-20% a -35%** de tokens de resposta. |
-| **4. Formato Compacto (`[STATE]`)** | Checkpoints estruturados em JSON prolixo com repetição de chaves e indentação. | Formato plano `[STATE]` ($\le 15$ linhas) contendo apenas campos acionáveis. | **-65%** por checkpoint/retomada. |
+| **1. Leitura Fatiada (Line-Slicing)** | Ler arquivos inteiros de 500+ linhas (`read_file`) para ver uma única função. | Uso estrito de `StartLine` e `EndLine` para inspecionar unicamente as linhas necessárias. | Evita carregar código irrelevante no contexto. |
+| **2. Edição Cirúrgica (`edit_file`)** | Reescrever o arquivo inteiro com `write_file` para alterar poucas linhas de código. | Substituição atômica via `edit_file` com 1 a 3 linhas de ancoragem contextual. | Reduz tokens gerados na saída (output). |
+| **3. Saída Zero-Slop (Zero Verbosidade)** | Saudações cordiais, introduções vazias ("Certamente!"), desculpas e adulações. | Início direto no 1º caractere técnico útil. Clareza objetiva com links de arquivos. | Respostas mais curtas e diretas. |
+| **4. Formato Compacto (`[STATE]`)** | Checkpoints estruturados em JSON prolixo com repetição de chaves e indentação. | Formato plano `[STATE]` ($\le 15$ linhas) contendo apenas campos acionáveis. | Retomada rápida com menos texto. |
 | **5. Contenção de Logs & Comandos** | Rodar testes gerais ou buscas sem filtros, despejando milhares de linhas no chat. | Comandos com escopo específico (alvo unitário, limites `head -n 20`, `log -n 5`). | **Previne exaustão** de contexto. |
 | **6. Memória de Sessão (Anti-Releitura)** | Reabrir arquivos inspecionados há poucos turnos na mesma sessão de chat. | Proibição estrita de releitura de arquivos já mantidos no contexto ativo. | **Zero queima** com dados redundantes. |
 | **7. Registro Fora de Escopo** | Refatorar arquivos vizinhos por impulso ("já que vi isso aqui, vou alterar..."). | Anotação concisa em 1 linha em `achados_fora_de_escopo` sem mexer no arquivo. | **Mantém prompt limpo** e estável. |
@@ -118,14 +118,14 @@ prox_passo: <1 frase clara da proxima acao imediata>
 
 ---
 
-## 4. Benchmark: Abordagem Tradicional vs. Framework Coringa
+## 4. Comparativo: Abordagem Tradicional vs. Framework Coringa
 
-| Dimensão Operacional | Abordagem Convencional | Framework Universal Coringa | Ganho Medido |
-| :--- | :--- | :--- | :--- |
-| **Consumo Médio de Tokens** | ~40.000 a 85.000 tokens por tarefa. | ~7.500 a 15.000 tokens por tarefa. | **Redução de até 82%** |
-| **Alucinação Arquitetural** | Frequente (inventa arquivos e rotas). | Zero (ancorado no mapa do projeto). | **100% Determinístico** |
-| **Velocidade de Retorno** | Lenta com prolixidade conversacional. | Imediata no 1º caractere técnico útil. | **Respostas até 3x mais rápidas** |
-| **Vida Útil do Contexto** | 10 a 15 turnos até exaustão da janela. | 40 a 70 turnos úteis preservando contexto. | **4x mais longevidade** |
+| Dimensão Operacional | Abordagem Convencional | Framework Universal Coringa |
+| :--- | :--- | :--- |
+| **Leitura e Edição** | Lê arquivos grandes inteiros e tende a reescrever trechos amplos. | Lê apenas as faixas necessárias e aplica patches pontuais. |
+| **Navegação** | Exploração cega no disco (pode inventar caminhos ou perder tempo). | Ancorado em mapa arquitetural (`MAPA_DO_PROJETO.md`) e busca focada. |
+| **Estilo de Resposta** | Prolixo, com saudações e explicações redundantes. | Direto ao ponto, focado no código e na verificação. |
+| **Sessões Longas** | Logs brutos e releituras saturam a janela de contexto mais cedo. | Saídas filtradas e checkpoints compactos preservam espaço útil. |
 
 ---
 
