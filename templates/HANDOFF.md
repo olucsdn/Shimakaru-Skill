@@ -3,7 +3,7 @@
 
 ## Status: Livre (Nenhuma tarefa ativa no momento)
 
-<!-- Ao iniciar uma tarefa, insira abaixo via edição cirúrgica (diff/patch): -->
+<!-- Ao iniciar uma tarefa, insira abaixo via edit_file: -->
 <!-- ## [TASK: refatorar-autenticacao] (Terminal: terminal-1) -->
 <!-- - [ ] Fase 1: Criar schema de tokens -->
 <!-- - [ ] Fase 2: Aplicar middleware nas rotas -->
