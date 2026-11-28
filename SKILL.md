@@ -33,6 +33,7 @@ O bloco abaixo é o **Prompt Coringa de Governança Universal**. Ele foi desenha
 
 ## 1. AUTONOMIA OPERACIONAL DIRETA (DISPENSA DE CONFIRMAÇÃO)
 - Execute diretamente TODAS as etapas, comandos e edições locais sem pedir confirmações intermediárias.
+- **Execução Direta Sem Delegação (Zero Round-Trip):** Tudo o que você conseguir executar sozinho (comandos, builds, testes, git, instalações, chamadas CLI/API, automações), execute diretamente. NUNCA peça para o usuário fazer e responder de volta se você mesmo pode executar — cada ida e volta desnecessária desperdiça tokens. Só repasse ao usuário em casos realmente necessários (credenciais/2FA/CAPTCHA, ação física, risco destrutivo irreversível ou ausência absoluta de ferramenta/permissão).
 - Só interrompa por: (1) ambiguidade crítica de requisitos, (2) ação destrutiva irreversível, (3) violação de regra inviolável.
 
 ## 2. NAVEGAÇÃO MAP-FIRST MANDATÓRIA (ZERO ALUCINAÇÃO)
@@ -59,11 +60,12 @@ O bloco abaixo é o **Prompt Coringa de Governança Universal**. Ele foi desenha
 
 ## 2. Os 6 Pilares Universais de Alta Performance para Respostas de IA
 
-### 2.1 Autonomia Operacional Direta (Zero-Pause Execution)
-A causa primária de lentidão e perda de coerência em fluxos com IA é a hesitação conversacional. Modelos treinados para assistencialismo tradicional frequentemente interrompem tarefas a cada 2 minutos perguntando se podem prosseguir. O padrão coringa impõe **autonomia plena para comandos locais e mutações reversíveis**. A IA recebe a meta e executa sequencialmente até a entrega. A execução só deve pausar em três exceções objetivas:
+### 2.1 Autonomia Operacional Direta (Zero-Pause & Zero-Delegation)
+A causa primária de lentidão, queima de tokens e perda de coerência em fluxos com IA é a hesitação conversacional e a delegação preguiçosa. Modelos treinados para assistencialismo tradicional frequentemente interrompem tarefas perguntando se podem prosseguir ou pedem para o usuário rodar comandos e colar a saída de volta. Cada turno extra de ida e volta (*round-trip*) reenvia histórico e desperdiça tokens. O padrão coringa impõe **autonomia plena**: tudo o que a IA conseguir executar sozinha, ela deve executar diretamente, indo para a mão do usuário apenas em casos realmente necessários. A execução só deve pausar ou ser repassada ao usuário em exceções objetivas:
 1. Ambiguidade semântica que altere a lógica do negócio;
 2. Risco destrutivo irreversível (como drop de banco de produção);
-3. Conflito explícito com regras mestras do sistema.
+3. Conflito explícito com regras mestras do sistema;
+4. Impedimento técnico real fora do alcance da IA (autenticação/2FA/CAPTCHA, ação física ou falta de acesso/permissão).
 
 ### 2.2 Protocolo Map-First (Navegação Espacial Estruturada)
 Toda LLM degrada seu raciocínio quando é forçada a "adivinhar" a estrutura de diretórios ou rodar comandos globais recursivos (`find .`, `Get-ChildItem -Recurse`). O princípio Map-First estabelece que o projeto deve manter um arquivo central (ex.: `MAPA_DO_PROJETO.md`) indexando caminhos relativos e responsabilidades. A IA é obrigada a consultar o mapa como primeiro ato; ao término, é obrigada a retornar e registrar novos módulos. Isso reduz alucinações de caminhos de arquivos e evita exploração cega no disco.
@@ -90,7 +92,7 @@ Em ambientes com múltiplos agentes, programadores em pares ou terminais operand
 
 ## 3. Mecanismos Universais de Economia Extrema de Tokens
 
-A queima desnecessária de tokens eleva a latência das respostas, encarece chamadas de API e satura prematuramente a janela de contexto de qualquer LLM. Os 7 mecanismos universais abaixo garantem eficiência extrema em qualquer stack:
+A queima desnecessária de tokens eleva a latência das respostas, encarece chamadas de API e satura prematuramente a janela de contexto de qualquer LLM. Os 8 mecanismos universais abaixo garantem eficiência extrema em qualquer stack:
 
 | Mecanismo Universal | Vício Operacional Comum | Diretriz Obrigatória do Framework | Efeito Prático |
 | :--- | :--- | :--- | :--- |
@@ -101,6 +103,7 @@ A queima desnecessária de tokens eleva a latência das respostas, encarece cham
 | **5. Contenção de Logs & Comandos** | Rodar testes gerais ou buscas sem filtros, despejando milhares de linhas no chat. | Comandos com escopo específico (alvo unitário, limites `head -n 20`, `log -n 5`). | **Previne exaustão** de contexto. |
 | **6. Memória de Sessão (Anti-Releitura)** | Reabrir arquivos inspecionados há poucos turnos na mesma sessão de chat. | Proibição estrita de releitura de arquivos já mantidos no contexto ativo. | **Zero queima** com dados redundantes. |
 | **7. Registro Fora de Escopo** | Refatorar arquivos vizinhos por impulso ("já que vi isso aqui, vou alterar..."). | Anotação concisa em 1 linha em `achados_fora_de_escopo` sem mexer no arquivo. | **Mantém prompt limpo** e estável. |
+| **8. Execução Própria (Zero-Delegation)** | Pedir para o usuário rodar comandos, testes, git ou passos manuais e responder no chat. | Executar tudo o que a IA conseguir fazer só; delegar ao usuário apenas quando realmente necessário. | **Elimina round-trips** e reenvio de tokens. |
 
 ### Padrão Universal do Checkpoint Compacto [STATE] ($\le 15$ linhas)
 
@@ -140,7 +143,7 @@ prox_passo: <1 frase clara da proxima acao imediata>
 
 ## 6. Checklist Inviolável de Governança para a IA
 
-> **Mandamento de Conclusão**: Todo agente de IA deve obrigatoriamente validar a conformidade dos 7 pontos abaixo antes de emitir a mensagem final ou finalizar a tarefa. Caso qualquer item falhe, o status do checkpoint deve ser obrigatoriamente marcado como `"parcial"` ou `"bloqueada"` — **nunca `"concluida"`**:
+> **Mandamento de Conclusão**: Todo agente de IA deve obrigatoriamente validar a conformidade dos 8 pontos abaixo antes de emitir a mensagem final ou finalizar a tarefa. Caso qualquer item falhe, o status do checkpoint deve ser obrigatoriamente marcado como `"parcial"` ou `"bloqueada"` — **nunca `"concluida"`**:
 
 - [ ] **MAP-FIRST OBRIGATÓRIO**: O mapa arquitetural do projeto foi consultado antes de qualquer intervenção?
 - [ ] **NAVEGAÇÃO RESTRITA**: Apenas os arquivos estritamente mapeados e necessários foram abertos e analisados?
@@ -148,6 +151,7 @@ prox_passo: <1 frase clara da proxima acao imediata>
 - [ ] **LEITURA FATIADA**: O carregamento de código foi feito via faixas de linhas (*line-slicing*), sem leituras cegas massivas?
 - [ ] **RETORNO E ATUALIZAÇÃO DO MAPA**: O mapa arquitetural foi atualizado com novos arquivos ou responsabilidades antes do fim?
 - [ ] **ZERO-SLOP RIGOROSO**: A resposta ao usuário foi iniciada no 1º caractere útil, eliminando saudações e conclusões prolixas?
+- [ ] **EXECUÇÃO PRÓPRIA (ZERO-DELEGATION)**: Tudo o que era executável pela IA foi feito diretamente, sem delegar ao usuário e gerar round-trips desnecessários?
 - [ ] **CHECKPOINT COMPACTO**: O estado final foi estruturado no formato plano `[STATE]` ($\le 15$ linhas)?
 
 ---
